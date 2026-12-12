@@ -1,8 +1,309 @@
-  
-  .attribution {
-        font-size: 0.6875rem;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
+:root {
+  --color-bg: hsl(148, 38%, 91%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-primary: hsl(169, 82%, 27%);
+  --color-primary-hover: hsl(187, 24%, 22%);
+  --color-selected: hsl(148, 38%, 91%);
+  --color-border: hsl(186, 15%, 59%);
+  --color-text: hsl(187, 24%, 22%);
+  --color-error: hsl(0, 66%, 54%);
+  --color-toast-bg: hsl(187, 24%, 22%);
+  --color-toast-text: hsl(0, 0%, 100%);
+  --color-attribution: hsl(228, 45%, 44%);
+  --font-family: "Karla", sans-serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fs-heading: 2rem;
+  --fs-input: 1.125rem;
+  --fs-label: 1rem;
+  --fs-error: 1rem;
+  --fs-attribution: 0.85rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --card-width: 48rem;
+  --card-padding: 2.5rem;
+  --page-gutter: 1rem;
+  --control-height: 3.1875rem;
+  --control-padding-x: 1.5rem;
+  --textarea-height: 6.5625rem;
+  --button-height: 3.6875rem;
+  --radio-size: 1rem;
+  --check-size: 1.25rem;
+  --radius-card: 1rem;
+  --radius-control: 0.5rem;
+  --radius-toast: 0.75rem;
+  --radius-check: 0.17rem;
+  --toast-width: 28.125rem;
+  --main-transition: 0.3s ease;
+}
+@media (max-width: 37.5rem) {
+  :root {
+    --card-padding: 1.5rem;
+    --textarea-height: 15rem;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+button {
+  font-family: inherit;
+  border: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-bg);
+  font-family: var(--font-family);
+}
+label,
+legend {
+  color: var(--color-text);
+  font-size: var(--fs-label);
+}
+legend {
+  padding-bottom: var(--space-xs);
+}
+.required-mark {
+  color: var(--color-primary);
+}
+.attribution {
+  padding: var(--space-md) var(--page-gutter);
+  font-size: var(--fs-attribution);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.attribution a {
+  color: inherit;
+  font-weight: var(--fw-bold);
+  text-underline-offset: 0.2em;
+  transition: color var(--main-transition);
+}
+
+.attribution a:hover {
+  color: var(--color-primary);
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+main {
+  place-self: center;
+  width: 100%;
+  max-width: var(--card-width);
+  padding: var(--page-gutter);
+}
+.contact-section {
+  background: var(--color-surface);
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+}
+.contact-heading {
+  font-size: var(--fs-heading);
+  color: var(--color-text);
+  padding-bottom: var(--space-lg);
+}
+.submit-btn {
+  display: block;
+  height: var(--button-height);
+  width: 100%;
+  font-size: var(--fs-label);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: var(--fw-bold);
+  user-select: none;
+  cursor: pointer;
+  transition: background-color var(--main-transition);
+}
+.submit-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+body::selection {
+  background-color: var(--color-selected);
+}
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-md);
+}
+.form-row,
+.radio-field {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-sm);
+}
+.field input,
+textarea,
+.radio-field .option {
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--control-padding-x);
+  border-radius: var(--radius-control);
+  font-size: var(--fs-input);
+  color: var(--color-text);
+  width: 100%;
+  min-height: var(--control-height);
+}
+fieldset {
+  border: none;
+}
+textarea:focus,
+.field input:focus {
+  border: none;
+  outline: 1px solid var(--color-primary);
+}
+
+.submit-btn:focus {
+  outline: 2px solid var(--color-primary-hover);
+}
+textarea {
+  min-height: var(--textarea-height);
+  resize: vertical;
+}
+.consent,
+.consent label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.checkbox-text {
+  padding-left: var(--space-xs);
+}
+.consent label {
+  cursor: pointer;
+}
+.success-message {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  top: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--toast-width), calc(100% - 2 * var(--page-gutter)));
+  background-color: var(--color-toast-bg);
+  color: var(--color-toast-text);
+  padding: var(--space-md);
+  border-radius: var(--radius-toast);
+  transition:
+    visibility var(--main-transition),
+    opacity var(--main-transition);
+}
+.success-message.show {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+}
+.success-message-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+}
+
+.success-message-header h2 {
+  font-size: var(--fs-input);
+}
+.success-message p {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  color: var(--color-selected);
+}
+.error-message {
+  flex-basis: 100%;
+  color: var(--color-error);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-error);
+}
+input[type="radio"],
+input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.option,
+.consent {
+  position: relative;
+}
+.check-mark {
+  width: var(--check-size);
+  height: var(--check-size);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-check);
+}
+.check-mark svg {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: block;
+  transform: scale(0.9);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    transform var(--main-transition),
+    visibility var(--main-transition),
+    opacity var(--main-transition);
+}
+.radio-check svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+#checkbox:checked + label .check-mark svg {
+  transform: scale(1);
+  visibility: visible;
+  opacity: 1;
+}
+input[type="radio"]:checked + .radio-check svg {
+  display: block;
+}
+#checkbox:focus-visible + label .check-mark {
+  outline: 2px solid var(--color-primary);
+}
+.option,
+.radio-check {
+  display: flex;
+  align-items: center;
+}
+.radio-check {
+  border: 1px solid var(--color-primary);
+  width: var(--radio-size);
+  height: var(--radio-size);
+  margin-right: var(--space-sm);
+  border-radius: 50%;
+}
+input[type="radio"]:focus + .radio-check svg {
+  outline: none;
+}
